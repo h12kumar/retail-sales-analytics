@@ -1,0 +1,15 @@
+Total Revenue = SUM(v_sales[revenue])
+
+Total Profit = SUM(v_sales[profit])
+
+Total Orders = COUNTROWS(v_sales)
+
+Avg Order Value = DIVIDE([Total Revenue], [Total Orders])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue])
+
+Calendar = CALENDAR(DATE(2025,1,1), DATE(2026,12,31))      -- New TABLE, not a measure
+
+Revenue Last Year = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Calendar'[Date]))
+
+YoY Growth % = DIVIDE([Total Revenue] - [Revenue Last Year], [Revenue Last Year])
